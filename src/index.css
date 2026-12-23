@@ -1,0 +1,101 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body, #root {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ===== خلفية السماء والسحب ===== */
+.sky-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, #4a90c2 0%, #7ab8e0 50%, #b8ddf2 100%);
+  overflow: hidden;
+}
+
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 100px;
+  filter: blur(1.5px);
+  animation: drift linear infinite;
+  will-change: transform;
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 50%;
+}
+
+.cloud-1 { width: 220px; height: 70px; top: 10%; left: -260px; animation-duration: 38s; }
+.cloud-1::before { width: 100px; height: 100px; top: -45px; left: 30px; }
+.cloud-1::after  { width: 70px;  height: 70px;  top: -30px; left: 110px; }
+
+.cloud-2 { width: 170px; height: 58px; top: 30%; left: -220px; animation-duration: 52s; animation-delay: -10s; opacity: 0.88; }
+.cloud-2::before { width: 85px; height: 85px; top: -36px; left: 20px; }
+.cloud-2::after  { width: 58px; height: 58px; top: -22px; left: 88px; }
+
+.cloud-3 { width: 290px; height: 90px; top: 56%; left: -340px; animation-duration: 64s; animation-delay: -25s; opacity: 0.8; }
+.cloud-3::before { width: 125px; height: 125px; top: -58px; left: 42px; }
+.cloud-3::after  { width: 92px;  height: 92px;  top: -42px; left: 145px; }
+
+.cloud-4 { width: 150px; height: 52px; top: 76%; left: -180px; animation-duration: 46s; animation-delay: -15s; opacity: 0.85; }
+.cloud-4::before { width: 75px; height: 75px; top: -32px; left: 20px; }
+.cloud-4::after  { width: 52px; height: 52px; top: -20px; left: 78px; }
+
+.cloud-5 { width: 200px; height: 64px; top: 44%; left: -240px; animation-duration: 58s; animation-delay: -30s; opacity: 0.75; }
+.cloud-5::before { width: 95px; height: 95px; top: -42px; left: 26px; }
+.cloud-5::after  { width: 66px; height: 66px; top: -26px; left: 100px; }
+
+@keyframes drift {
+  from { transform: translateX(0); }
+  to   { transform: translateX(120vw); }
+}
+
+/* ===== الوضع الليلي: سماء ليلية وسحب واضحة ===== */
+.sky-bg.night {
+  background: linear-gradient(180deg, #0b1a2e 0%, #142b48 50%, #1f3c5f 100%);
+}
+
+.sky-bg.night .cloud {
+  background: rgba(190, 205, 225, 0.35);
+  filter: blur(2px);
+}
+
+.sky-bg.night .cloud::before,
+.sky-bg.night .cloud::after {
+  background: rgba(205, 218, 235, 0.40);
+}
+
+/* ===== تحسينات الموبايل ===== */
+@media (max-width: 600px) {
+  .cloud-1 { width: 160px; height: 52px; }
+  .cloud-1::before { width: 72px; height: 72px; top: -32px; left: 22px; }
+  .cloud-1::after { width: 50px; height: 50px; top: -22px; left: 80px; }
+
+  .cloud-2 { width: 120px; height: 42px; }
+  .cloud-2::before { width: 60px; height: 60px; top: -25px; left: 15px; }
+  .cloud-2::after { width: 40px; height: 40px; top: -16px; left: 62px; }
+
+  .cloud-3 { width: 200px; height: 64px; }
+  .cloud-3::before { width: 88px; height: 88px; top: -40px; left: 30px; }
+  .cloud-3::after { width: 64px; height: 64px; top: -30px; left: 100px; }
+
+  .cloud-4 { width: 105px; height: 36px; }
+  .cloud-4::before { width: 52px; height: 52px; top: -22px; left: 14px; }
+  .cloud-4::after { width: 36px; height: 36px; top: -14px; left: 55px; }
+
+  .cloud-5 { width: 140px; height: 46px; }
+  .cloud-5::before { width: 66px; height: 66px; top: -30px; left: 18px; }
+  .cloud-5::after { width: 46px; height: 46px; top: -18px; left: 70px; }
+}
